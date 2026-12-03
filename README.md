@@ -6,9 +6,8 @@ A 30-page interactive design preview of a coffee table book honouring Kwara Stat
 
 ## The design
 - **Format:** landscape, 1.32 : 1 (about 330 × 250 mm).
-- **Type:** Cormorant Garamond for headings, captions and numerals; Jost for body text and labels.
-- **Colour:** cream paper, kraft, charcoal, black and one gold. Every photograph has the same warm monochrome tone.
-- **Emblem:** the two diacritics of Ọ̀NÀ, the grave accent and the under-dot, set inside a circular seal.
+- **Type:** Montserrat for headings and body; EB Garamond for pull quotes only.
+- **Colour:** white, cream, kraft and grey; every photograph in the same warm monochrome. Cover after a dictionary-entry layout with an ink-wash painting of two paths.
 
 ## Navigation
 Click the cover, use the arrow keys, click the page corners, swipe, or use the bar at the bottom. Link to a spread with `#n` (for example `#10`).

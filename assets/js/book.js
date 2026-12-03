@@ -240,11 +240,10 @@
       .to(st, { n: 100, duration: 1.2, ease: "none", onUpdate: upd }, "<-.4")
       // title card
       .to(".loader__word span", { opacity: 1, filter: "blur(0px)", y: 0, scale: 1, duration: 1.4, ease: "expo.out", stagger: .14 }, "-=.3")
-      .to(".loader__emblem", { opacity: 1, duration: 1 }, "-=1.2")
       .to(".loader__sub", { opacity: 1, duration: 1 }, "-=.9")
       .to({}, { duration: .8 })
       .to(".loader__word span", { opacity: 0, filter: "blur(14px)", y: "-12%", duration: .8, ease: "expo.in", stagger: .06 })
-      .to(".loader__sub, .loader__emblem, .loader__credit, .loader__count", { opacity: 0, duration: .5 }, "<")
+      .to(".loader__sub, .loader__credit, .loader__count", { opacity: 0, duration: .5 }, "<")
       // letterbox opens; the book rises out of the dark
       .to(".loader__bar--top", { yPercent: -100, duration: 1.6, ease: "expo.inOut" }, "-=.1")
       .to(".loader__bar--bot", { yPercent: 100, duration: 1.6, ease: "expo.inOut" }, "<")
