@@ -1,28 +1,24 @@
-# Ọ̀NÀ — a book for Kwara State (design preview)
+# Ọ̀NÀ — a book for Kwara State
 
-A 30-page interactive page-flip preview of a coffee table book honouring Kwara State, 2019–2027. Designed and built by Jeza Studio.
+A 30-page interactive design preview of a coffee table book honouring Kwara State, 2019–2027. Built by Jeza Studio.
 
-- Live: https://onlyonejeza.github.io/kwara-book/
-- Open the cover with a click, the arrow keys, the corner of a page or a swipe. Spreads with a gold dot in the scrubber are interactive.
-- Deep link to a spread with `#n` (for example `#4` opens pages 08–09).
+**Live:** https://onlyonejeza.github.io/kwara-book/
+
+## The design
+- **Format:** landscape, 1.32 : 1 (about 330 × 250 mm).
+- **Type:** Cormorant Garamond for headings, captions and numerals; Jost for body text and labels.
+- **Colour:** cream paper, kraft, charcoal, black and one gold. Every photograph has the same warm monochrome tone.
+- **Emblem:** the two diacritics of Ọ̀NÀ, the grave accent and the under-dot, set inside a circular seal.
+
+## Navigation
+Click the cover, use the arrow keys, click the page corners, swipe, or use the bar at the bottom. Link to a spread with `#n` (for example `#10`).
 
 ## Interactive pages
-| Pages | Interaction |
+| Page | Interaction |
 |---|---|
-| 1, 3 | Die-cut diamond in the cover reveals page 3 |
-| 9 | Eye scan: hold on the eye, the pupil dilates into her point of view, with narration |
-| 14 | Loom: weave 16 threads, one per LGA |
-| 17 | Hold to feel the pulse: ECG and counters |
-| 19 | Listen: the testimony is read aloud with word highlighting |
-| 21 | Before / after: drag from 2019 to 2027 |
-| 23 | Touch the water: real ripple refraction |
-| 24 | Torch: light the night market, then switch the lights on |
-| 26 | Chalkboard: wipe it to reveal the photograph |
-| 28 | Dial: turn the years 2019–2027 |
-| 29 | Leave a word of thanks, then seal it |
+| 20–21 | **Through her eyes:** hold the portrait to open her view of the market; her words then light up and can be read aloud |
+| 25 | **Then and now:** drag between the 2019 and 2026 photographs |
+| 28 | **Eight years:** drag along the 2019–2027 line |
+| 29 | **Leave your mark:** sign in gold ink and stamp a wax seal |
 
-## Placeholders
-All figures (marked †), quotes and narration are placeholders. Photographs are from Wikimedia Commons (CC BY-SA / CC0), colour-graded for the preview; credits are listed in the page (Photo credits) and in `assets/img/credits.json`.
-
-## Code
-Static HTML, CSS and JS. `assets/js/book.js` is the page-flip engine and loader, `assets/js/interactions.js` the interactive pages. GSAP is vendored for the loader.
+All figures (†), quotes and narration are placeholders. The photographs are placeholders from Wikimedia Commons, toned for this preview; credits are in the page.

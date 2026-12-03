@@ -5,31 +5,18 @@
   const html = document.documentElement;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Generated artwork: endpaper and back cover ---------- */
-  function concentric(cx, cy, rings, gap, stroke, color) {
-    let s = "";
-    for (let i = rings; i > 0; i--) s += `<circle cx="${cx}" cy="${cy}" r="${i * gap}" fill="none" stroke="${color}" stroke-width="${stroke}"/>`;
-    // a four-pointed star seal at the centre, like a pressed coin
-    const r = gap * .9;
-    s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke * .25}"/>`;
-    s += `<path d="M${cx} ${cy - r} Q${cx} ${cy} ${cx + r} ${cy} Q${cx} ${cy} ${cx} ${cy + r} Q${cx} ${cy} ${cx - r} ${cy} Q${cx} ${cy} ${cx} ${cy - r}Z" fill="none" stroke="${color}" stroke-width="${stroke * .25}"/>`;
-    s += `<path d="M${cx - r} ${cy}H${cx + r}M${cx} ${cy - r}V${cy + r}" stroke="${color}" stroke-width="${stroke * .2}"/>`;
-    return s;
+  /* ---------- Circular seal: ring of text around the emblem ---------- */
+  let sealN = 0;
+  function sealSVG(text) {
+    const id = "sp" + (sealN++);
+    const L = (2 * Math.PI * 39).toFixed(1);
+    return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="${id}" d="M50,50 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"/></defs>
+      <circle class="seal__ring" cx="50" cy="50" r="47.5"/><circle class="seal__ring" cx="50" cy="50" r="33"/>
+      <text><textPath href="#${id}" textLength="${L}" lengthAdjust="spacing">${text}</textPath></text>
+      <use href="#mark" x="38" y="38" width="24" height="24"/></svg>`;
   }
-  function endpaperSVG() {
-    const c = "#c8794a";
-    return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-      ${concentric(78, 22, 5, 5.2, 2.6, c)}
-      ${concentric(18, 62, 3, 4.2, 2.1, c)}
-      ${concentric(80, 92, 7, 6.4, 3.2, c)}
-      ${concentric(14, 4, 2, 3.6, 1.8, c)}
-      <path d="M42 33 54 45 42 57 30 45Z" fill="none" stroke="#f0d68c" stroke-width=".25"/>
-    </svg>`;
-  }
-  function backSVG() {
-    return `<svg viewBox="0 0 100 100">${concentric(50, 50, 9, 5.4, 2.4, "#c9a24a")}</svg>`;
-  }
-  const markSVG = (id) => `<svg class="mark" viewBox="0 0 290 180" aria-hidden="true"><defs><mask id="${id}"><rect width="290" height="180" fill="#fff"/><circle cx="197" cy="90" r="92" fill="none" stroke="#000" stroke-width="11"/></mask></defs><g class="mark__disc" mask="url(#${id})"><circle cx="90" cy="90" r="88"/></g><circle class="mark__ring" cx="197" cy="90" r="80" fill="none" stroke-width="13"/></svg>`;
+  $$("[data-seal]").forEach((el) => (el.innerHTML += sealSVG(el.dataset.seal)));
+  $$("[data-barcode]").forEach((bc) => (bc.innerHTML = Array.from({ length: 34 }, (_, k) => `<i style="width:${[1, 2, 1, 3, 1, 1, 2][k % 7] * .14}cqw"></i>`).join("")));
 
   /* ---------- Build leaves from the flat page list ---------- */
   const pages = $$("#pages > .page");
@@ -47,16 +34,8 @@
       if (!pg) return;
       pg.classList.add("pg");
       if (pg.classList.contains("is-cover")) face.classList.add("is-cover");
-      if (pg.dataset.endpaper !== undefined) pg.innerHTML = endpaperSVG();
-      if (pg.dataset.rings !== undefined) pg.insertAdjacentHTML("afterbegin", `<svg class="rings" viewBox="0 0 100 100">${concentric(50, 50, 12, 4.6, .35, "#f3d9b0")}</svg>`);
-      if (pg.dataset.backcover !== undefined) {
-        pg.insertAdjacentHTML("afterbegin", backSVG());
-        const bc = $("[data-barcode]", pg);
-        bc.innerHTML = Array.from({ length: 38 }, (_, k) => `<i style="width:${[1, 2, 1, 3, 1, 1, 2][k % 7] * .22}cqw"></i>`).join("");
-      }
       face.appendChild(pg);
     });
-    if (pages[i].dataset.diecut !== undefined) leaf.classList.add("diecut");
     leaf.append(front, back);
     leaf.style.zIndex = pages.length - i;
     book.appendChild(leaf);
@@ -68,8 +47,9 @@
   /* ---------- Sizing ---------- */
   function size() {
     const vw = innerWidth, vh = innerHeight;
-    const pw = Math.floor(Math.max(140, Math.min((vw - 120) / 2, vh - 190, 900)));
+    const pw = Math.floor(Math.max(160, Math.min((vw - 100) / 2, (vh - 170) * 1.32, 880)));
     html.style.setProperty("--pw", pw + "px");
+    html.style.setProperty("--ph", Math.round(pw / 1.32) + "px");
   }
   size();
   addEventListener("resize", size);
@@ -144,6 +124,8 @@
     };
     stepOnce();
   }
+  // gold foil catches the light as the pointer moves
+  addEventListener("pointermove", (e) => html.style.setProperty("--foil", (20 + (e.clientX / innerWidth) * 60).toFixed(1) + "%"));
   window.Book = { go, get cur() { return cur; } };
 
   /* ---------- Controls ---------- */
@@ -258,10 +240,11 @@
       .to(st, { n: 100, duration: 1.2, ease: "none", onUpdate: upd }, "<-.4")
       // title card
       .to(".loader__word span", { opacity: 1, filter: "blur(0px)", y: 0, scale: 1, duration: 1.4, ease: "expo.out", stagger: .14 }, "-=.3")
+      .to(".loader__emblem", { opacity: 1, duration: 1 }, "-=1.2")
       .to(".loader__sub", { opacity: 1, duration: 1 }, "-=.9")
       .to({}, { duration: .8 })
       .to(".loader__word span", { opacity: 0, filter: "blur(14px)", y: "-12%", duration: .8, ease: "expo.in", stagger: .06 })
-      .to(".loader__sub, .loader__credit, .loader__count", { opacity: 0, duration: .5 }, "<")
+      .to(".loader__sub, .loader__emblem, .loader__credit, .loader__count", { opacity: 0, duration: .5 }, "<")
       // letterbox opens; the book rises out of the dark
       .to(".loader__bar--top", { yPercent: -100, duration: 1.6, ease: "expo.inOut" }, "-=.1")
       .to(".loader__bar--bot", { yPercent: 100, duration: 1.6, ease: "expo.inOut" }, "<")
