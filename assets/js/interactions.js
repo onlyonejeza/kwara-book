@@ -128,7 +128,7 @@
     { y: 2022, img: "owu3", h: "Owu Falls opened up", t: "An access road and a visitor trail bring the falls within a day trip of Ilorin.†" },
     { y: 2023, img: "governor", h: "A second term", t: "29 May 2023. Sworn in for a second term of four years." },
     { y: 2024, img: "hub", h: "The innovation hub", t: "Young founders move into the Ilorin Innovation Hub: desks, power and a fast connection.†" },
-    { y: 2025, img: "weaving", h: "The craft fund", t: "Potters and weavers get bulk materials, and new buyers in Lagos and Abuja.†" },
+    { y: 2025, img: "weaving-c", h: "The craft fund", t: "Potters and weavers get bulk materials, and new buyers in Lagos and Abuja.†" },
     { y: 2026, img: "stadium", h: "The stadium reborn", t: "The state stadium reopens to the public, rebuilt for athletes and fans.†" },
     { y: 2027, img: "sobi", h: "Handing over", t: "The term ends in May 2027. This book is the record of the way, for whoever walks it next." },
   ];

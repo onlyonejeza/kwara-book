@@ -58,10 +58,10 @@
   let cur = 0;         // number of turned leaves (0 = closed on the cover, N = closed on back)
   let busy = false;
   const spreadLabel = (c) => {
-    if (c === 0) return "<b>Cover</b> / 30";
-    if (c === N) return "<b>Back cover</b> / 30";
+    if (c === 0) return `<b>Cover</b> / ${pages.length}`;
+    if (c === N) return `<b>Back cover</b> / ${pages.length}`;
     const l = String(c * 2).padStart(2, "0"), r = String(c * 2 + 1).padStart(2, "0");
-    return `<b>${l}–${r}</b> / 30`;
+    return `<b>${l}–${r}</b> / ${pages.length}`;
   };
   const visibleFaces = (c) => [c > 0 ? leaves[c - 1].back : null, c < N ? leaves[c].front : null].filter(Boolean);
 

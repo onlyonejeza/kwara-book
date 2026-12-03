@@ -2,7 +2,7 @@
    ọ̀nà — a book for Kwara State. Page-flip preview by Jeza Studio.
 
    Format: landscape, 1.32 : 1.
-   Type:   Montserrat (headings and body), EB Garamond (pull quotes only).
+   Type:   Montserrat (headings), Poppins (body, -0.3px), EB Garamond (pull quotes only).
    Colour: white, cream, kraft and grey; photographs in one warm monochrome.
    Inside a page, cqw = 1% of the page width and cqh = 1% of its height.
    ========================================================================== */
@@ -22,6 +22,7 @@
 
   --sans: "Montserrat", "Gotham", system-ui, sans-serif;
   --quote: "EB Garamond", "Garamond", serif;
+  --body: "Poppins", system-ui, sans-serif;
 
   --ease: cubic-bezier(.645, .045, .355, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
@@ -317,13 +318,6 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .dict--sm .dict__w { font-size: 3cqw; }
 .dict--sm .dict__pos { margin-top: .8cqh; }
 
-/* 4–5 · small square image on white, grey title page */
-.solo__fig { position: absolute; left: 38cqw; top: 27cqh; width: 30cqw; height: 46cqh; overflow: hidden; }
-.titlepg__col { position: absolute; left: 50cqw; right: var(--mx); top: 14cqh; }
-.titlepg__t { font-family: var(--sans); font-weight: 700; font-size: 5cqw; line-height: 1; color: #fff; }
-.titlepg__sub { margin: 1.4cqh 0 4cqh; font-size: 1.25cqw; font-weight: 400; color: rgba(242,241,238,.85); }
-.titlepg__pub { margin-top: 5cqh; font-size: .75cqw; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: rgba(242,241,238,.45); line-height: 1.8; }
-
 /* 6 · contents */
 .contents__col { position: absolute; left: 16cqw; top: 15cqh; width: 52cqw; }
 .toc { list-style: none; margin-top: 5cqh; }
@@ -333,23 +327,10 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .toc span { grid-column: 2; font-size: 1.7cqw; font-weight: 300; color: var(--ink); }
 .toc b { font-weight: 400; font-size: 1cqw; color: var(--ink-2); letter-spacing: .1em; }
 
-/* 8 · portrait on grey */
-.portrait__fig { position: absolute; left: 36cqw; top: 16cqh; width: 30cqw; height: 54cqh; overflow: hidden; }
-.portrait__cap { position: absolute; left: 36cqw; top: 74cqh; font-size: .95cqw; line-height: 1.7; letter-spacing: .04em; color: rgba(242,241,238,.6); }
-
 /* 9 / 24 / 27 · article (the health book's text page) */
 .article .pull { position: absolute; right: var(--mx); top: 9cqh; width: 46cqw; }
 .article__h { position: absolute; left: 12cqw; top: 42cqh; width: 46cqw; }
 .article__body { position: absolute; left: 10cqw; right: var(--mx); top: 63cqh; }
-
-/* 10–11 · photo strip with the title crossing the gutter */
-.strip__col { position: absolute; left: 58cqw; width: 20cqw; top: 0; bottom: 0; display: grid; grid-template-rows: 1fr 1fr 1fr; gap: 0; }
-.strip__col img { width: 100%; height: 100%; object-fit: cover; }
-/* one line of type set across both pages: each page shows its half */
-.big-title { position: absolute; top: 42cqh; left: 34cqw; white-space: nowrap; font-family: var(--sans); font-weight: 300; font-size: 8.4cqw; line-height: 1; letter-spacing: .55em; color: #fff; mix-blend-mode: difference; pointer-events: none; z-index: 3; }
-.strip--r .big-title { left: -66cqw; color: var(--ink); mix-blend-mode: normal; }
-.strip__text { position: absolute; left: 30cqw; right: var(--mx); top: 64cqh; }
-.strip__text .eyebrow { margin-bottom: 2cqh; }
 
 /* 12–13 · panorama */
 .pano img { position: absolute; top: 0; height: 100%; width: 200%; max-width: none; object-fit: cover; object-position: 50% 88%; }
@@ -492,6 +473,121 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .backcover__colo { position: absolute; left: var(--mx); right: var(--mx); bottom: 8cqh; display: flex; justify-content: space-between; align-items: flex-end; font-size: .75cqw; line-height: 1.9; letter-spacing: .06em; color: var(--ink-2); }
 .barcode { display: flex; align-items: stretch; gap: .2cqw; height: 5cqh; }
 .barcode i { display: block; background: var(--ink); }
+
+
+/* ==========================================================================
+   v4 additions
+   ========================================================================== */
+
+/* body text: Poppins, set a touch tight */
+.body, .bleed__cap, .ba__cap, .panels figcaption, .portrait__cap, .stats dd, .pov__role, .dict__def, .titlepg__foot { font-family: var(--body); letter-spacing: -0.3px; }
+.body { font-weight: 300; }
+
+/* ---------- chapter openers: variations on the chapter 1 spread ----------
+   The title is one line of type set across the gutter: each page shows its half.
+   It is white with a difference blend, so it reads black on paper and inverts
+   over the photographs. */
+.opener { isolation: isolate; }
+.op__title { position: absolute; top: 44cqh; white-space: nowrap; font-family: var(--sans); font-weight: 300; font-size: 8.4cqw; line-height: 1;
+  letter-spacing: .55em; color: #fff; mix-blend-mode: difference; z-index: 3; pointer-events: none; }
+.op__strip { position: absolute; top: 0; bottom: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+.op__strip img, .op__band img, .op__slivers img { width: 100%; height: 100%; min-height: 0; min-width: 0; object-fit: cover; display: block; }
+.op__mark { position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 1.1cqh; }
+.op__yo { font-family: var(--quote); font-style: italic; font-size: 2.5cqw; line-height: 1; color: var(--kraft-d); }
+.op__mark span { width: 1px; height: 7cqh; margin-left: .35cqw; background: var(--kraft-d); opacity: .55; }
+.op__text { position: absolute; text-align: justify; }
+
+/* 01 · strip on the left page */
+.op1 .op__strip { left: 58cqw; width: 20cqw; }
+.op1 .op__title { left: 34cqw; }
+.op1.is-right .op__title { left: -66cqw; }
+.op1 .op__mark { left: 30cqw; top: 12cqh; }
+.op1 .op__text { left: 30cqw; right: var(--mx); top: 64cqh; }
+
+/* 02 · mirrored: strip on the right page, title starts on the left */
+.op2 .op__mark { left: var(--mx); top: 12cqh; }
+.op2 .op__text { left: var(--mx); width: 30cqw; top: 64cqh; }
+.op2 .op__title { left: 40cqw; }
+.op2.is-right .op__title { left: -60cqw; }
+.op2 .op__strip { left: 22cqw; width: 20cqw; }
+
+/* 03 · a band across the whole spread, like a road; the title runs along it */
+.op__band { position: absolute; left: 0; right: 0; top: 16cqh; height: 38cqh; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: .5cqw; }
+.op3 .op__title { left: 38cqw; top: 31cqh; }
+.op3.is-right .op__title { left: -62cqw; }
+.op3 .op__mark { left: var(--mx); top: 62cqh; }
+.op3 .op__text { left: 8cqw; right: var(--mx); top: 63cqh; }
+
+/* 04 · one strip straddles the gutter, half on each page */
+.op4 .op__strip { left: 84cqw; width: 32cqw; }
+.op4.is-right .op__strip { left: -16cqw; }
+.op4 .op__title { left: 32cqw; }
+.op4.is-right .op__title { left: -68cqw; }
+.op4 .op__mark { left: var(--mx); top: 12cqh; }
+.op4 .op__text { left: 34cqw; right: var(--mx); top: 64cqh; }
+
+/* 05 · eight slivers, one for each year */
+.op__slivers { position: absolute; left: 0; top: 0; bottom: 0; width: 74cqw; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 1.1cqw; }
+.op5 .op__title { left: 28cqw; }
+.op5.is-right .op__title { left: -72cqw; }
+.op5 .op__mark { left: 50cqw; top: 12cqh; }
+.op5 .op__text { left: 50cqw; right: var(--mx); top: 64cqh; }
+
+/* ---------- photographs that start at the page edge ---------- */
+.bleed__fig { position: absolute; left: 0; width: 68cqw; top: 22cqh; height: 52cqh; overflow: hidden; }
+.bleed__cap { position: absolute; left: var(--mx); top: 77cqh; font-size: .95cqw; color: var(--ink-2); }
+.bleed--tall .bleed__fig { width: 54cqw; top: 10cqh; height: 74cqh; }
+.bleed--tall .bleed__cap { top: 87cqh; }
+.bleed--wide .bleed__fig { width: 90cqw; top: 20cqh; height: 54cqh; }
+.greytext__col { position: absolute; left: 44cqw; right: var(--mx); top: 16cqh; }
+.greytext__col .h3 { margin-bottom: 2.6cqh; color: #fff; font-weight: 300; font-size: 2.6cqw; }
+.greytext__col .body + .body { margin-top: 1.4cqh; }
+
+/* ---------- inner pages (the earlier chapter layout) ---------- */
+.inner__fig { position: absolute; right: var(--mx); top: 10cqh; width: 26cqw; height: 34cqh; overflow: hidden; }
+.inner__fig--wide { width: 38cqw; }
+.inner__text { position: absolute; left: 30cqw; right: var(--mx); top: 54cqh; }
+.inner__text .h2 { margin-bottom: 2.6cqh; }
+
+/* ---------- dark title page (restored) ---------- */
+.bg-char { background-color: #1d1f24; color: #f3efe7; }
+.bg-char .folio { color: rgba(243,239,231,.45); }
+.center-col { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 1.6cqh; }
+.emblem { width: 2.6cqw; height: 2.6cqw; fill: var(--gold-l); }
+.eyebrow.gold { color: var(--gold-l); }
+.titlepg__t { font-family: var(--sans); font-weight: 600; font-size: 9cqw; line-height: 1; color: #f3efe7; margin: 3cqh 0 1.4cqh; }
+.lede { font-family: var(--quote); font-style: italic; font-size: 2.1cqw; color: rgba(243,239,231,.75); }
+.titlepg__foot { position: absolute; left: 0; right: 0; bottom: 7cqh; text-align: center; font-size: .75cqw; letter-spacing: .3em !important; text-transform: uppercase; color: rgba(243,239,231,.4); }
+
+/* ---------- portrait on charcoal (restored) ---------- */
+.portrait__fig { position: absolute; right: var(--mx); top: 9cqh; bottom: 9cqh; aspect-ratio: 4 / 5; overflow: hidden; }
+.portrait__fig img { width: 100%; height: 100%; object-fit: cover; }
+.portrait__cap { position: absolute; left: var(--mx); bottom: 9cqh; width: 26cqw; font-size: 1.05cqw; line-height: 1.7; color: rgba(243,239,231,.7); }
+.portrait__cap span { display: block; font-family: var(--sans); font-size: .75cqw; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-l); margin-bottom: 1.2cqh; }
+
+/* ---------- foreword on gold (restored) ---------- */
+.bg-gold { background-color: #c8a764; color: #2b2418;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .18  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>"); }
+.bg-gold .eyebrow { color: #5e4822; }
+.bg-gold .h2 { color: #2b2418; font-weight: 400; }
+.bg-gold .body { color: #3a2f1f; }
+.bg-gold .dag, .bg-gold .folio { color: #6a5228; }
+.foreword__seal { position: absolute; left: var(--mx); top: 11cqh; width: 10cqw; }
+.foreword__head { position: absolute; left: var(--mx); right: var(--mx); top: 37cqh; padding-top: 3cqh; border-top: 1px solid rgba(43,36,24,.3); }
+.foreword__head .h2 { margin: 1cqh 0 1.2cqh; }
+.foreword__head .meta { display: flex; align-items: center; gap: .6cqw; font-family: var(--body); font-size: 1.05cqw; letter-spacing: -0.3px; color: #6a5228; }
+.foreword__head .meta svg { width: 1.1cqw; height: 1.1cqw; fill: currentColor; }
+.foreword__body { position: absolute; left: var(--mx); right: var(--mx); top: 61cqh; }
+.sign { font-family: var(--quote); font-style: italic; font-size: 2cqw; line-height: 1.1; margin-top: 1.3em !important; color: #2b2418; letter-spacing: 0; }
+.sign small { display: block; margin-top: .7em; font-family: var(--sans); font-style: normal; font-size: .72cqw; letter-spacing: .25em; text-transform: uppercase; color: #6a5228; }
+
+/* the circular seal */
+.seal { position: relative; width: 12cqw; aspect-ratio: 1; }
+.seal svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.seal text { font-family: var(--sans); font-size: 7px; letter-spacing: 2.1px; fill: currentColor; }
+.seal .seal__ring { fill: none; stroke: currentColor; stroke-width: .35; }
+.seal use { fill: currentColor; }
+.seal--ink { color: #2b2418; }
 
 @media (prefers-reduced-motion: reduce) {
   .leaf, .book-wrap { transition-duration: .01s !important; }
