@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" class="is-loading">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ọ̀NÀ — A book for Kwara State · Design preview by Jeza Studio</title>
+<meta name="description" content="A 30-page interactive design preview for a coffee table book honouring Kwara State, 2019–2027.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/book.css?v=1">
+</head>
+<body>
+
+<!-- ====================== Cinematic loader ====================== -->
+<div class="loader" aria-hidden="true">
+  <div class="loader__bar loader__bar--top"></div>
+  <div class="loader__bar loader__bar--bot"></div>
+  <div class="loader__stage">
+    <div class="loader__corona"></div>
+    <div class="loader__flare"></div>
+    <div class="loader__diamond"></div>
+    <div class="loader__mark">
+      <svg class="mark" viewBox="0 0 290 180">
+        <defs><mask id="ld-mask"><rect width="290" height="180" fill="#fff"/><circle class="mark__gap" cx="197" cy="90" r="92" fill="none" stroke="#000" stroke-width="11"/></mask></defs>
+        <g class="mark__disc" mask="url(#ld-mask)"><circle cx="90" cy="90" r="88"/></g>
+        <circle class="mark__ring" cx="197" cy="90" r="80" fill="none" stroke-width="13"/>
+      </svg>
+    </div>
+    <div class="loader__title">
+      <div class="loader__word"><span>Ọ̀</span><span>N</span><span>À</span></div>
+      <p class="loader__sub">A book for Kwara State · 2019 — 2027</p>
+    </div>
+  </div>
+  <p class="loader__credit"><span>Jeza Studio</span><span>presents</span></p>
+  <p class="loader__count"><span data-count>000</span></p>
+  <div class="loader__grain"></div>
+</div>
+
+<!-- ====================== Chrome ====================== -->
+<header class="topbar">
+  <span class="topbar__tag"><i></i>Design preview · 30 of ~200 pages</span>
+  <span>Placeholder images &amp; copy · <button class="topbar__credits" id="credits-btn">Photo credits</button></span>
+</header>
+<p class="rotate-hint">Turn your phone sideways for the full spread</p>
+
+<main class="stage">
+  <div class="book-wrap is-closed-front" id="wrap">
+    <div class="book" id="book">
+      <span class="edge edge--left"></span>
+      <span class="edge edge--right"></span>
+      <button class="curl curl--prev" aria-label="Previous page"></button>
+      <button class="curl curl--next" aria-label="Next page"></button>
+    </div>
+  </div>
+  <p class="start-hint">Click the cover, or press → to open</p>
+</main>
+
+<div class="credits" id="credits" hidden>
+  <div class="credits__panel">
+    <button class="credits__close" id="credits-close" aria-label="Close">✕</button>
+    <p class="kicker" style="color:var(--gold)">Photo credits</p>
+    <p class="credits__note">Placeholder photographs from Wikimedia Commons, used under their licences and colour-graded for this preview. They will be replaced by the commissioned photography.</p>
+    <ol class="credits__list" id="credits-list"></ol>
+  </div>
+</div>
+<nav class="scrub" id="scrub" aria-label="Spreads"></nav>
+<footer class="hud">
+  <div class="hud__brand">
+    <svg class="mark" viewBox="0 0 290 180" aria-hidden="true">
+      <defs><mask id="hud-mask"><rect width="290" height="180" fill="#fff"/><circle cx="197" cy="90" r="92" fill="none" stroke="#000" stroke-width="11"/></mask></defs>
+      <g class="mark__disc" mask="url(#hud-mask)"><circle cx="90" cy="90" r="88"/></g>
+      <circle class="mark__ring" cx="197" cy="90" r="80" fill="none" stroke-width="13"/>
+    </svg>
+    <span>Jeza Studio</span>
+  </div>
+  <div class="hud__nav">
+    <button class="hud__btn" id="prev" aria-label="Previous spread"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
+    <span class="hud__count" id="count"><b>Cover</b> / 30</span>
+    <button class="hud__btn" id="next" aria-label="Next spread"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
+  </div>
+  <div class="hud__right">
+    <span class="hud__chapter" id="chapter">Front cover</span>
+    <button class="hud__btn" id="fs" aria-label="Full screen"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/></svg></button>
+  </div>
+</footer>
+
+<!-- ====================== The 30 pages ======================
+     Pages are grouped into leaves by book.js: page 1 is the front of leaf 1,
+     page 2 its back, and so on. data-chapter labels the HUD. -->
+<div id="pages" hidden>
+
+  <!-- 1 · Front cover -->
+  <section class="page cover is-cover" data-chapter="Front cover" data-diecut>
+    <div class="cover__frame"></div>
+    <div class="cover__top"><span>Kwara State · Ìpínlẹ̀ Kwárà</span><span>MMXIX — MMXXVII</span></div>
+    <div class="cover__diamond"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 0 100 50 50 100 0 50Z" fill="none" stroke="#c9a24a" stroke-width="1.2" vector-effect="non-scaling-stroke"/><path d="M50 -9 109 50 50 109 -9 50Z" fill="none" stroke="rgba(201,162,74,.35)" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></div>
+    <h1 class="cover__title h-display foil">Ọ̀nà<small>The way we built it.<br>A portrait of a state in harmony.</small></h1>
+    <div class="cover__foot"><span>Volume I</span><span>The State of Harmony</span></div>
+  </section>
+
+  <!-- 2 · Endpaper -->
+  <section class="page endpaper is-cover" data-chapter="Endpaper" data-endpaper></section>
+
+  <!-- 3 · Half-title (seen through the die-cut) -->
+  <section class="page halftitle paper-tex" data-chapter="Half-title">
+    <img class="ht-img" src="assets/img/esie_seated.jpg" alt="Esie soapstone figure, Esie Museum">
+    <p class="ht-word h-display">Ọ̀nà</p>
+    <p class="ht-note cap">Esie soapstone figures, Ìrẹ́pọ̀dùn.<br>Over a thousand carved faces, keeping watch.</p>
+    <span class="folio">03</span>
+  </section>
+
+  <!-- 4 · Dictionary -->
+  <section class="page paper-tex" data-chapter="Prologue">
+    <span class="dict__side">Yorùbá · noun · 001</span>
+    <span class="dict__num">001 ▾</span>
+    <h2 class="dict__word h-display">ọ̀nà<span class="dict__drop">.</span></h2>
+    <p class="dict__pron">/ɔ̀.nà/ &nbsp;·&nbsp; <em>(noun)</em> &nbsp;·&nbsp; <em>Yorùbá</em></p>
+    <ol class="dict__def">
+      <li><b>1.</b><span>the way; a road, a path, a route travelled by many.</span></li>
+      <li><b>2.</b><span><em>(ọnà)</em> art, design; the making of beautiful, useful things by hand.</span></li>
+      <li><b>3.</b><span>a means by which something is achieved.</span></li>
+    </ol>
+    <img class="dict__photo" src="assets/img/potter_f.jpg" alt="A potter at Dada pottery, Ilorin">
+    <span class="folio">04</span>
+  </section>
+
+  <!-- 5 · Hands -->
+  <section class="page p5 on-dark scrim" data-chapter="Prologue">
+    <img class="fill" src="assets/img/potter.jpg" alt="Potter at work, Dada pottery, Ilorin">
+    <p class="p5__word h-display">by hand.</p>
+    <p class="p5__cap cap">A potter at Dada, Okelele, Ilorin. Every road in this book began like this: one pair of hands, then many.</p>
+    <span class="folio">05</span>
+  </section>
+
+  <!-- 6 · Contents -->
+  <section class="page toc" data-chapter="Contents">
+    <img class="toc__strip" src="assets/img/pots.jpg" alt="Clay pots, Dada pottery, Ilorin">
+    <p class="toc__title kicker">Contents</p>
+    <div class="toc__grid">
+      <div class="toc__item" style="left:0;top:0"><b>1</b><span>The Land <em>— 10</em></span></div>
+      <div class="toc__item" style="left:30cqw;top:4cqw"><b>2</b><span>Woven Together <em>— 14</em></span></div>
+      <div class="toc__item" style="left:4cqw;top:17cqw"><b>3</b><span>Health <em>— 16</em></span></div>
+      <div class="toc__item" style="left:34cqw;top:22cqw"><b>4</b><span>Roads <em>— 20</em></span></div>
+      <div class="toc__item" style="left:0;top:35cqw"><b>5</b><span>Water <em>— 22</em></span></div>
+      <div class="toc__item" style="left:30cqw;top:40cqw"><b>6</b><span>Light &amp; Learning <em>— 24</em></span></div>
+      <div class="toc__item" style="left:12cqw;top:53cqw"><b>7</b><span>Legacy <em>— 28</em></span></div>
+    </div>
+    <span class="folio">06</span>
+  </section>
+
+  <!-- 7 · Foreword (Press Frame) -->
+  <section class="page press" data-chapter="Foreword">
+    <img class="press__img" src="assets/img/governor.jpg" alt="Governor of Kwara State (placeholder portrait)">
+    <div class="press__band">
+      <h3 class="h-display">Fore&shy;word</h3>
+      <p class="sub">The work, and the people it was for.</p>
+      <div class="press__rule"></div>
+      <p class="label">Mallam AbdulRahman AbdulRazaq · Governor, 2019 — 2027</p>
+      <p class="press__lede">“A road is a promise you can stand on. We set out to keep as many as we could.”<span class="dag">†</span></p>
+    </div>
+    <p class="press__body body">Placeholder foreword. This page holds the Governor’s own words: a short reflection on eight years in office, written in the first person, set beside a full-height portrait.</p>
+    <span class="folio">07</span>
+  </section>
+
+  <!-- 8 · Eye intro -->
+  <section class="page eyeintro" data-chapter="Through Her Eyes">
+    <p class="kicker" style="position:absolute;left:8cqw;top:7cqw;color:var(--gold)">Interlude · Point of view</p>
+    <h2 class="eyeintro__big h-display">Before you read about it, <em>see it</em> the way she does.</h2>
+    <div class="eyeintro__body body">This book is told by the people of Kwara. On some pages you don’t just read their story, you step inside it. Look into her eye and hold still: you’ll see her morning as she sees it.</div>
+    <p class="eyeintro__step">01 · Look into the eye →<br>02 · Press and hold to scan<br>03 · See through her eyes</p>
+    <span class="folio">08</span>
+  </section>
+
+  <!-- 9 · THE EYE (interactive) -->
+  <section class="page eye on-dark" data-chapter="Through Her Eyes" data-int="eye">
+    <span class="itag" style="right:6cqw;top:6cqw"><i></i>Interactive · Eye scan</span>
+    <p class="eye__title">POV 01 · Ìpàtà Market, Ilorin</p>
+    <div class="eye__pov">
+      <img class="fill" src="assets/img/roadman.jpg" alt="The view through her eyes">
+      <button class="eye__close btn-pill"><span>Close your eyes ✕</span></button>
+      <p class="eye__narr"><small>Narration · placeholder</small><span data-narr></span></p>
+    </div>
+    <p class="eye__hud" data-hud>Press and hold on the eye</p>
+    <span class="folio">09</span>
+  </section>
+
+  <!-- 10 · Part I left -->
+  <section class="page on-dark scrim" data-chapter="Part I · The Land">
+    <img class="fill" src="assets/img/owu1.jpg" alt="Owu Falls, Ifelodun">
+    <p class="p10__coord">8.3° N · 5.0° E — Owu Falls, Ifẹ́lódùn</p>
+    <p class="p10__cap cap">Owu Falls, among the highest waterfalls in West Africa. The land came first.</p>
+    <span class="folio">10</span>
+  </section>
+  <!-- 11 · Part I right -->
+  <section class="page laterite on-dark" data-chapter="Part I · The Land" data-rings>
+    <div class="partcard"><p class="h-display">Part I</p><hr><p class="label">The Land</p></div>
+    <span class="folio">11</span>
+  </section>
+
+  <!-- 12 · Heritage (Lviv layout) -->
+  <section class="page paper-tex" data-chapter="Part I · The Land">
+    <h2 class="her__title h-display">A city of <em>harmony</em>, a state of many tongues.</h2>
+    <p class="her__note cap">Yorùbá, Nupe, Baruba, Fulani and Hausa: sixteen local governments, one state since 1967.</p>
+    <div class="her__body body body--cols">
+      <p class="dropcap">Placeholder text. Kwara sits where the north and south of Nigeria meet, held by the River Niger along its northern edge. Its capital, Ilorin, grew around markets, mosques and the craft of the potter and the weaver.</p>
+      <p>This chapter introduces the land: Owu Falls, the soapstone of Esie, the hills above Ilorin, the durbar horsemen. It sets the scene for the work the rest of the book records.</p>
+    </div>
+    <img class="her__cut" src="assets/img/mosque.jpg" alt="Ilorin Central Mosque">
+    <span class="folio">12</span>
+  </section>
+
+  <!-- 13 · Grid -->
+  <section class="page" data-chapter="Part I · The Land">
+    <div class="grid3">
+      <figure><img src="assets/img/durbar.jpg" alt="Horsemen at the Ilorin Durbar"><figcaption>Durbar horsemen, Ilorin</figcaption></figure>
+      <figure><img src="assets/img/guards.jpg" alt="Young palace guards"><figcaption>Palace guards, dressing</figcaption></figure>
+      <figure><img src="assets/img/weaving.jpg" alt="Aso-oke weaving"><figcaption>Àṣọ òkè loom</figcaption></figure>
+    </div>
+    <p class="grid3__cap cap">Heritage is not behind us. It rides out every year, in full colour, through the streets of Ilorin.</p>
+    <span class="folio">13</span>
+  </section>
+
+  <!-- 14 · LOOM (interactive) -->
+  <section class="page loom on-dark" data-chapter="Woven Together" data-int="loom">
+    <div class="loom__head"><p class="h-serif">Weave the state together</p><span class="itag" style="position:static"><i></i>Interactive · Drag across the loom</span></div>
+    <canvas></canvas>
+    <div class="loom__done"><div><p class="h-display">Ọ̀kan ni wá.</p><p class="cap" style="color:var(--bone);margin-top:2cqw">We are one. Sixteen threads, one cloth.</p></div></div>
+    <div class="loom__foot"><span class="loom__lga" data-lga>Each thread is a local government. Hover to read it.</span><button class="btn-pill" data-shuttle style="color:var(--gold-hi)"><span>Pass the shuttle</span></button></div>
+    <span class="folio">14</span>
+  </section>
+
+  <!-- 15 · 16 -->
+  <section class="page sixteen" data-chapter="Woven Together">
+    <p class="sixteen__n h-block">16</p>
+    <div class="sixteen__txt"><p class="h-serif">Sixteen local governments. One cloth.</p><p class="body" style="font-size:1.6cqw">Placeholder text. Àṣọ òkè is woven in narrow strips and then sewn edge to edge. This chapter uses it as a picture of the state: separate places, made stronger by the seams between them.</p></div>
+    <ul class="sixteen__list"><li>Asa</li><li>Baruten</li><li>Edu</li><li>Ekiti</li><li>Ifelodun</li><li>Ilorin East</li><li>Ilorin South</li><li>Ilorin West</li><li>Irepodun</li><li>Isin</li><li>Kaiama</li><li>Moro</li><li>Offa</li><li>Oke Ero</li><li>Oyun</li><li>Pategi</li></ul>
+    <img class="sixteen__strip" src="assets/img/asooke.jpg" alt="Aso-oke cloth">
+    <span class="folio">15</span>
+  </section>
+
+  <!-- 16 · 01 HEALTH -->
+  <section class="page big01" data-chapter="Chapter 01 · Health">
+    <p class="big01__n h-block">01</p>
+    <p class="big01__w h-block">Health</p>
+    <p class="big01__t body" style="font-size:1.6cqw">Placeholder text. People are at the centre of this chapter: the nurses, the patients, the families who waited and the clinics that opened their doors.</p>
+    <span class="folio">16</span>
+  </section>
+
+  <!-- 17 · PULSE (interactive) -->
+  <section class="page pulse" data-chapter="Chapter 01 · Health" data-int="pulse">
+    <img class="pulse__img" src="assets/img/hospital.jpg" alt="Paediatric ward, General Hospital, Ilorin">
+    <span class="itag" style="left:6cqw;top:6cqw"><i></i>Interactive · Press and hold</span>
+    <canvas></canvas>
+    <div class="pulse__stats">
+      <div><b data-n="000" data-to="148">000</b><span>Health centres renewed<span class="dag">†</span></span></div>
+      <div><b data-to="4000">0</b><span>Free surgeries<span class="dag">†</span></span></div>
+      <div><b data-to="16">0</b><span>LGAs reached<span class="dag">†</span></span></div>
+    </div>
+    <button class="pulse__btn btn-pill" data-hold><span>Hold to feel the pulse ♥</span></button>
+    <span class="pulse__bpm" data-bpm>— bpm</span>
+    <span class="folio">17</span>
+  </section>
+
+  <!-- 18 · Portrait -->
+  <section class="page p18 on-dark scrim" data-chapter="Chapter 01 · Health">
+    <img class="fill" src="assets/img/elubo.jpg" alt="A woman at Ipata market, Ilorin">
+    <p class="p18__cap cap">A trader at Ìpàtà market, Ilorin. Portraits like this open every story in the book.</p>
+    <span class="folio">18</span>
+  </section>
+
+  <!-- 19 · Testimony (listen) -->
+  <section class="page testi" data-chapter="Chapter 01 · Health" data-int="listen">
+    <span class="itag" style="right:6cqw;top:6cqw"><i></i>Interactive · Listen</span>
+    <p class="testi__q" data-quote>“For two years I carried the pain because I could not pay. Then they said the surgery was free. I did not believe it until I woke up and it was done.”</p>
+    <p class="testi__by">Placeholder testimony<span>A beneficiary, free surgical programme · Ilorin</span></p>
+    <button class="testi__listen btn-pill" data-listen><span class="testi__wave"><i></i><i></i><i></i><i></i></span><span>Hear her words</span></button>
+    <span class="folio">19</span>
+  </section>
+
+  <!-- 20 · 02 ROADS -->
+  <section class="page roads" data-chapter="Chapter 02 · Roads">
+    <img class="roads__img" src="assets/img/traveller.jpg" alt="A traveller on a road in Kwara State">
+    <p class="roads__n h-block">02</p>
+    <p class="roads__w h-display">Roads</p>
+    <p class="roads__km"><span data-km>0</span> km<small>of road built or renewed<span class="dag">†</span></small></p>
+    <p class="roads__body body body--cols">Placeholder text. Rural roads that link farms to markets; township roads in every local government; the bridges that end the rainy-season isolation of whole communities. Drag the line on the next page to travel from 2019 to 2027.</p>
+    <span class="folio">20</span>
+  </section>
+
+  <!-- 21 · BEFORE / AFTER (interactive) -->
+  <section class="page ba" data-chapter="Chapter 02 · Roads" data-int="ba">
+    <img class="fill ba__before" src="assets/img/roadwork.jpg" alt="Road works, before">
+    <img class="fill ba__after" src="assets/img/sunset.jpg" alt="Finished road at sunset, after">
+    <p class="ba__year" data-year>2023</p>
+    <div class="ba__handle"><span class="ba__knob">⟷</span></div>
+    <span class="ba__lbl ba__lbl--l">Before · 2019</span><span class="ba__lbl ba__lbl--r">After · 2027</span>
+    <span class="itag" style="right:6cqw;top:6cqw"><i></i>Interactive · Drag through time</span>
+    <span class="folio">21</span>
+  </section>
+
+  <!-- 22 · WATER -->
+  <section class="page water" data-chapter="Chapter 03 · Water">
+    <div class="water__k"><span>03 · Water</span><span>Ọmi</span></div>
+    <h2 class="water__h h-serif">Enter clean water.</h2>
+    <p class="water__q">“We used to walk to the stream before sunrise. Now the water comes to us.”<span class="dag">†</span></p>
+    <p class="water__body body">Placeholder text. Boreholes, treatment plants and pipes, told through the walk that no longer has to be made. Touch the water on the next page.</p>
+    <img class="water__img" src="assets/img/owu2.jpg" alt="Owu Falls">
+    <span class="folio">22</span>
+  </section>
+
+  <!-- 23 · RIPPLE (interactive) -->
+  <section class="page ripple" data-chapter="Chapter 03 · Water" data-int="ripple">
+    <canvas></canvas>
+    <span class="itag" style="right:6cqw;top:6cqw"><i></i>Interactive · Touch the water</span>
+    <p class="ripple__count"><b data-drops>0</b><span>Every touch, a borehole<span class="dag">†</span> · Asa Dam, Ilorin</span></p>
+    <span class="folio on-dark">23</span>
+  </section>
+
+  <!-- 24 · TORCH (interactive) -->
+  <section class="page torch" data-chapter="Chapter 04 · Light" data-int="torch">
+    <canvas></canvas>
+    <div class="torch__txt"><p class="kicker" style="color:var(--gold)">04 · Light</p><p class="h-display" style="margin-top:2cqw">It begins<br>in the dark.</p></div>
+    <button class="torch__btn btn-pill" data-switch><span>Switch on the light</span></button>
+    <span class="itag" style="right:6cqw;top:6cqw"><i></i>Interactive · Move your light</span>
+    <span class="folio on-dark">24</span>
+  </section>
+
+  <!-- 25 · LIGHT -->
+  <section class="page light" data-chapter="Chapter 04 · Light">
+    <p class="light__h">In the beginning there was the night market, lit by lanterns. <em>Then the streets came on,</em> one by one, and the market stayed open.</p>
+    <div class="light__stats">
+      <div><b>00</b><span>Communities connected<span class="dag">†</span></span></div>
+      <div><b>00k</b><span>Solar street lights<span class="dag">†</span></span></div>
+      <div><b>00 MW</b><span>New capacity<span class="dag">†</span></span></div>
+    </div>
+    <p class="light__ch">CHAPTER FOUR — LIGHT AND LEARNING</p>
+    <span class="folio">25</span>
+  </section>
+
+  <!-- 26 · CHALKBOARD (interactive) -->
+  <section class="page chalk" data-chapter="Chapter 05 · Learning" data-int="chalk">
+    <img class="fill" src="assets/img/claygirls.jpg" alt="Two young girls at Dada pottery, Ilorin">
+    <canvas></canvas>
+    <span class="itag" style="right:6cqw;top:6cqw"><i></i>Interactive · Wipe the board</span>
+    <div class="chalk__cap"><p class="h-display">Wipe the board clean.</p><p class="cap" style="color:var(--bone);margin-top:1.4cqw">Behind the lesson, the children it was written for.<span class="dag">†</span></p></div>
+    <span class="folio on-dark">26</span>
+  </section>
+
+  <!-- 27 · Mosaic -->
+  <section class="page" data-chapter="Chapter 05 · Learning">
+    <div class="mosaic">
+      <figure><img src="assets/img/hub.jpg" alt="Ilorin Innovation Hub"><figcaption>Innovation hub, Ilorin</figcaption></figure>
+      <figure><img src="assets/img/eid.jpg" alt="Eid celebration in Ilorin"><figcaption>Eid morning, Ilorin</figcaption></figure>
+      <figure><img src="assets/img/potter_f.jpg" alt="A potter at Dada pottery"><figcaption>A potter, Okelele</figcaption></figure>
+      <figure><img src="assets/img/stadium.jpg" alt="Kwara State Stadium"><figcaption>Kwara State Stadium</figcaption></figure>
+    </div>
+    <div class="mosaic__txt"><p class="h-serif">The next generation, at work.</p><p class="body">Placeholder text. Schools, teachers, an innovation hub and the stadium where the state’s young athletes train, presented as a contact sheet rather than a report.</p></div>
+    <span class="folio">27</span>
+  </section>
+
+  <!-- 28 · DIAL (interactive) -->
+  <section class="page dial on-dark" data-chapter="Part III · Legacy" data-int="dial">
+    <img class="fill dial__bg" src="assets/img/aerial.jpg" alt="">
+    <p class="dial__lbl kicker" style="color:var(--gold)">Turn the years</p>
+    <svg viewBox="-200 -200 400 400"></svg>
+    <div class="dial__center"><p class="dial__year" data-y>2019</p><p class="dial__theme" data-t></p><p class="dial__text" data-x></p></div>
+    <span class="itag" style="right:6cqw;top:6cqw"><i></i>Interactive · Drag the dial</span>
+    <span class="folio">28</span>
+  </section>
+
+  <!-- 29 · LEAVE YOUR MARK (interactive) -->
+  <section class="page mark-pg paper-tex" data-chapter="Part III · Legacy" data-int="sign">
+    <h2 class="mark-pg__h h-display">Leave a word of thanks.</h2>
+    <p class="mark-pg__sub cap">Write or sign below. In the printed edition, this is the page readers sign and pass on.</p>
+    <canvas></canvas>
+    <div class="mark-pg__btns"><button class="btn-pill" data-clear><span>Clear</span></button><button class="btn-pill" data-seal><span>Seal it</span></button></div>
+    <div class="seal" data-sealmark><div><b>Ọ̀NÀ</b>KWARA<br><span data-date></span></div></div>
+    <span class="folio">29</span>
+  </section>
+
+  <!-- 30 · Back cover -->
+  <section class="page backcover is-cover" data-chapter="Back cover" data-backcover>
+    <p class="backcover__q">“Kwara: the State of Harmony.<br>This is the record of the way it was built, and of the people who walked it.”</p>
+    <div class="backcover__colo">
+      <div>Ọ̀NÀ · Volume I<br>Design preview · Jeza Studio<br>† All figures, quotes and narration are placeholders.<br>Photographs: Wikimedia Commons, CC BY-SA. See credits.</div>
+      <div class="barcode" data-barcode></div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/js/interactions.js?v=1"></script>
+<script src="assets/js/book.js?v=1"></script>
+</body>
+</html>
