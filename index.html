@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Poppins:wght@300;400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/book.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;1,400&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/book.css?v=8">
 </head>
 <body>
 
@@ -25,9 +25,7 @@
   <div class="loader__bar loader__bar--top"></div>
   <div class="loader__bar loader__bar--bot"></div>
   <div class="loader__stage">
-    <div class="loader__corona"></div>
-    <div class="loader__flare"></div>
-    <div class="loader__diamond"></div>
+    <div class="loader__sun"></div>
     <div class="loader__mark">
       <svg class="mark" viewBox="0 0 290 180">
         <defs><mask id="ld-mask"><rect width="290" height="180" fill="#fff"/><circle class="mark__gap" cx="197" cy="90" r="92" fill="none" stroke="#000" stroke-width="11"/></mask></defs>
@@ -97,19 +95,18 @@
      book.js groups pages into leaves: page 1 is the front of leaf 1, page 2
      its back, and so on. Pages are landscape (1.32 : 1). Inside a page,
      cqw = 1% of the page width and cqh = 1% of its height.
-     Type: Montserrat for headings, Poppins for body text, EB Garamond for pull quotes only. -->
+     Type: Montserrat for headings and body (body at -0.2px), EB Garamond for pull quotes only. -->
 <div id="pages" hidden>
 
   <!-- 1 · Front cover (after the "kaizen" dictionary cover) -->
   <section class="page bg-white cover is-cover" data-chapter="Front cover">
-    <img class="cover__ink" src="assets/img/ink.png" alt="">
+    <img class="cover__koi" src="assets/img/koi.png" alt="">
     <div class="dict cover__dict">
       <h1 class="dict__w">ọ̀nà</h1>
       <p class="dict__ph">/aw-nah/</p>
       <p class="dict__pos">(noun) (yorùbá)</p>
-      <p class="dict__def">The way; a road or a path. The art of making a way forward, together.</p>
+      <p class="dict__def">The way; a road or a path. The art of<br>making a way forward, together.</p>
     </div>
-    <p class="cover__foot">A portrait of Kwara State</p>
   </section>
 
   <!-- 2–3 · Endpaper, half-title -->
@@ -151,33 +148,31 @@
   </section>
   <section class="page bg-grey" data-chapter="Contents"><div class="pattern pattern--grey"></div></section>
 
-  <!-- 8–9 · Foreword on gold, portrait on charcoal -->
-  <section class="page bg-gold foreword" data-chapter="Foreword">
-    <div class="foreword__seal seal seal--ink" data-seal="FOREWORD · ỌRỌ̀ ÀKỌ́SỌ · FOREWORD · ỌRỌ̀ ÀKỌ́SỌ · "></div>
-    <div class="foreword__head">
+  <!-- 8–9 · Full-bleed portrait, foreword on gold -->
+  <section class="page portrait2" data-chapter="Foreword">
+    <img class="fill" src="assets/img/governor.jpg" alt="Governor AbdulRahman AbdulRazaq" style="object-position:50% 28%">
+    <p class="portrait2__cap"><span>Portrait</span>Mallam AbdulRahman AbdulRazaq, Executive Governor of Kwara State. Sworn in 29&nbsp;May&nbsp;2019; re-elected&nbsp;2023.</p>
+  </section>
+  <section class="page bg-gold foreword2" data-chapter="Foreword">
+    <div class="fw2">
+      <div class="fw2__seal seal seal--ink" data-seal="FOREWORD · ỌRỌ̀ ÀKỌ́SỌ · FOREWORD · ỌRỌ̀ ÀKỌ́SỌ · "></div>
       <p class="eyebrow">Foreword</p>
       <h2 class="h2">To the people of Kwara</h2>
       <p class="meta"><svg><use href="#pin"/></svg>Government House, Ilorin</p>
-    </div>
-    <div class="foreword__body body cols">
-      <p>When we began in 2019, we promised a state that worked for every one of its sixteen local governments. This book is not a list of what was done. It is a record of the people who did it: the engineers on the new roads, the nurses on night duty, the potters of Dada and the weavers of Ilorin.</p>
-      <p>Ọ̀nà means the way. Change a single tone and it becomes ọnà: art, design, the pattern in a woven cloth. We chose the word for both. Read this book slowly. Turn back. Find yourself in it.<span class="dag">†</span></p>
+      <span class="fw2__rule"></span>
+      <div class="fw2__body body">
+        <p>When we began in 2019, we promised a state that worked for every one of its sixteen local governments. This book is not a list of what was done. It is a record of the people who did it: the engineers on the new roads, the nurses on night duty, the potters of Dada and the weavers of&nbsp;Ilorin.</p>
+        <p>Ọ̀nà means the way. Change a single tone and it becomes ọnà: art, design, the pattern in a woven cloth. We chose the word for both. Read this book slowly. Turn back. Find yourself in&nbsp;it.<span class="dag">†</span></p>
+      </div>
       <p class="sign">AbdulRahman AbdulRazaq<small>Executive Governor of Kwara State</small></p>
     </div>
-    <span class="folio">08</span>
-  </section>
-  <section class="page bg-char portrait" data-chapter="Foreword">
-    <figure class="portrait__fig"><img src="assets/img/governor.jpg" alt="Governor AbdulRahman AbdulRazaq" style="object-position:50% 30%"></figure>
-    <p class="portrait__cap"><span>Portrait</span>Mallam AbdulRahman AbdulRazaq, Executive Governor of Kwara State. Sworn in 29 May 2019; re-elected 2023.</p>
     <span class="folio">09</span>
   </section>
 
   <!-- 10–11 · CHAPTER 01 · a vertical strip on the left page, the title crossing the gutter -->
   <section class="page bg-white opener op1" data-chapter="01 · The Land">
-    <div class="op__strip">
-      <img src="assets/img/aerial.jpg" alt="" style="object-position:50% 60%">
-      <img src="assets/img/harmattan.jpg" alt="" style="object-position:50% 45%">
-      <img src="assets/img/owu3.jpg" alt="" style="object-position:50% 40%">
+    <div class="op__strip op__strip--one">
+      <img src="assets/img/harmattan.jpg" alt="Harmattan, Ilorin" style="object-position:47% 50%">
     </div>
     <p class="op__title">THE LAND</p>
     <span class="folio">10</span>
@@ -207,7 +202,7 @@
 
   <!-- 14–15 · Kraft image, kraft text with a vertical title -->
   <section class="page bg-kraft kraft-img" data-chapter="01 · The Land">
-    <img class="fill" src="assets/img/owu1.jpg" alt="Owu Falls" style="object-position:50% 35%">
+    <img class="fill" src="assets/img/owu2.jpg" alt="A visitor at the foot of Owu Falls" style="object-position:50% 78%">
   </section>
   <section class="page bg-kraft kraft-text" data-chapter="01 · The Land">
     <p class="kraft-text__v">Owu Falls</p>
@@ -226,11 +221,13 @@
     <p class="bleed__cap">Soapstone figure, Esie Museum.</p>
     <span class="folio">16</span>
   </section>
-  <section class="page bg-grey greytext" data-chapter="01 · The Land">
-    <div class="greytext__col">
-      <h3 class="h3">the stones of esie</h3>
-      <p class="body">In the grass outside Esie, farmers found more than a thousand figures carved from soapstone: kings, drummers, women with their hair piled high. Nobody knows who made them. In 1945 they became the collection of Nigeria’s first museum.</p>
-      <p class="body">The museum has been restored, and its figures catalogued and lit for the first time in a generation.<span class="dag">†</span></p>
+  <section class="page bg-char chartext" data-chapter="01 · The Land">
+    <div class="center-col chartext__col">
+      <svg class="emblem"><use href="#mark"/></svg>
+      <p class="eyebrow gold">Esie, Irepodun</p>
+      <h3 class="chartext__t">The stones of Esie</h3>
+      <p class="body">In the grass outside Esie, farmers found more than a thousand figures carved from soapstone: kings, drummers, women with their hair piled high. Nobody knows who made them. In 1945 they became the collection of Nigeria’s first museum. The museum has been restored, and its figures catalogued and lit for the first time in a&nbsp;generation.<span class="dag">†</span></p>
+      <p class="op__yo chartext__yo">Ère</p><span class="chartext__line"></span>
     </div>
     <span class="folio">17</span>
   </section>
@@ -278,7 +275,7 @@
   <!-- 22–23 · Dictionary entry with a circle, two tall panels -->
   <section class="page bg-cream entry" data-chapter="02 · The Hands">
     <p class="tab">The Hands</p>
-    <div class="entry__circle"><img src="assets/img/pots.jpg" alt="Clay pots drying at Dada Pottery"></div>
+    <div class="entry__rect"><img src="assets/img/pots.jpg" alt="Clay pots drying at Dada Pottery"></div>
     <div class="dict entry__dict">
       <h3 class="dict__w">ìkòkò</h3>
       <p class="dict__ph">/ì.kò.kò/</p>
@@ -302,16 +299,16 @@
       <p class="pov__role">Elubo seller, Ipata market</p>
       <p class="body">Press and hold her portrait to see the market the way she sees it every morning.</p>
     </div>
-    <button class="pov__circle" aria-label="Press and hold to see through her eyes">
-      <img src="assets/img/elubo.jpg" alt="A woman selling elubo in Ipata market" style="object-position:50% 70%">
-      <svg class="pov__ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.5"/></svg>
+    <button class="pov__frame" aria-label="Press and hold to see through her eyes">
+      <img src="assets/img/elubo.jpg" alt="A woman selling elubo in Ipata market" style="object-position:50% 60%">
+      <span class="pov__hint">Press &amp; hold</span>
+      <span class="pov__bar"></span>
     </button>
-    <p class="pov__hint">Press &amp; hold</p>
     <div class="pov__view"><img src="assets/img/nightmarket.jpg" alt="A busy market in Ilorin"><p class="photo-cap">What she sees: Ilorin market. Let go to return.</p></div>
     <span class="itag">Interactive</span>
     <span class="folio">24</span>
   </section>
-  <section class="page bg-grey words" data-chapter="02 · The Hands" data-int="words">
+  <section class="page bg-char words" data-chapter="02 · The Hands" data-int="words">
     <div class="words__inner">
       <blockquote class="words__q" data-quote>“I have sold elubo here for thirty-one years. When the road came, my customers came with it. Now my daughter keeps the books on a phone, and I keep the stall.”</blockquote>
       <p class="words__by">— Mama Ìyábọ̀, Ipata market<span class="dag">†</span></p>
@@ -322,7 +319,7 @@
 
   <!-- 26–27 · CHAPTER 03 · a horizontal band of photographs runs across both pages, like a road -->
   <section class="page bg-white opener op3" data-chapter="03 · The Road">
-    <div class="op__band"><img src="assets/img/roadwork.jpg" alt="" style="object-position:50% 60%"><img src="assets/img/traveller.jpg" alt="" style="object-position:50% 50%"></div>
+    <div class="op__band"><img src="assets/img/roadwork.jpg" alt="" style="object-position:50% 60%"><img src="assets/img/govhouse.jpg" alt="" style="object-position:50% 62%"></div>
     <p class="op__title">THE ROAD</p>
     <div class="op__mark"><p class="eyebrow">Chapter 03</p><p class="op__yo">Ọ̀nà</p><span></span></div>
     <span class="folio">26</span>
@@ -420,14 +417,14 @@
   <!-- 36–37 · CHAPTER 05 · eight slivers, one for each year -->
   <section class="page bg-white opener op5" data-chapter="05 · Eight Years">
     <div class="op__slivers">
-      <img src="assets/img/aerial.jpg" alt="" style="object-position:50% 60%">
-      <img src="assets/img/hospital.jpg" alt="">
-      <img src="assets/img/roadwork.jpg" alt="">
-      <img src="assets/img/owu3.jpg" alt="">
-      <img src="assets/img/governor.jpg" alt="" style="object-position:50% 30%">
-      <img src="assets/img/hub.jpg" alt="">
-      <img src="assets/img/weaving-c.jpg" alt="">
-      <img src="assets/img/stadium.jpg" alt="">
+      <img src="assets/img/aerial-g.jpg" alt="" style="object-position:50% 60%">
+      <img src="assets/img/hospital-g.jpg" alt="">
+      <img src="assets/img/roadwork-g.jpg" alt="">
+      <img src="assets/img/owu3-g.jpg" alt="">
+      <img src="assets/img/governor-g.jpg" alt="" style="object-position:50% 30%">
+      <img src="assets/img/hub-g.jpg" alt="">
+      <img src="assets/img/weaving-g.jpg" alt="">
+      <img src="assets/img/stadium-g.jpg" alt="">
     </div>
     <p class="op__title">EIGHT YEARS</p>
     <span class="folio">36</span>
@@ -442,10 +439,11 @@
   </section>
 
   <!-- 38–39 · INTERACTIVE · Timeline, and leave your mark -->
-  <section class="page bg-white timeline" data-chapter="05 · Eight Years" data-int="timeline">
-    <p class="tab">Eight years</p>
+  <section class="page timeline tl2" data-chapter="05 · Eight Years" data-int="timeline">
     <div class="timeline__media"><img data-ti alt=""><img data-ti alt=""></div>
-    <div class="timeline__text">
+    <div class="tl2__shade"></div>
+    <p class="tl2__hint">Eight years &nbsp;·&nbsp; drag along the line</p>
+    <div class="timeline__text" data-tt>
       <p class="timeline__yr" data-y>2019</p>
       <h3 class="h3" data-h>Sworn in</h3>
       <p class="body" data-t>29 May 2019.</p>
@@ -466,7 +464,7 @@
 
   <!-- 40 · Back cover -->
   <section class="page bg-white backcover is-cover" data-chapter="Back cover">
-    <img class="backcover__ink" src="assets/img/ink.png" alt="">
+    <img class="backcover__koi" src="assets/img/koi.png" alt="">
     <div class="dict backcover__dict">
       <p class="dict__w">kwárà</p>
       <p class="dict__pos">(proper noun)</p>
@@ -480,7 +478,7 @@
 </div>
 
 <script src="assets/vendor/gsap.min.js"></script>
-<script src="assets/js/interactions.js?v=7"></script>
-<script src="assets/js/book.js?v=7"></script>
+<script src="assets/js/interactions.js?v=8"></script>
+<script src="assets/js/book.js?v=8"></script>
 </body>
 </html>

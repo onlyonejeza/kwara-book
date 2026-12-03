@@ -24,24 +24,23 @@
   /* ============ 1. THROUGH HER EYES — hold the portrait, enter her view ============ */
   M.pov = {
     init(pg) {
-      const btn = $(".pov__circle", pg), view = $(".pov__view", pg);
+      const btn = $(".pov__frame", pg), view = $(".pov__view", pg);
       let p = 0, holding = false, open = false, raf = 0, cancel = null, r = 0;
-      const geo = () => {
-        const cx = btn.offsetLeft + btn.offsetWidth / 2, cy = btn.offsetTop + btn.offsetHeight / 2;
-        const R = Math.hypot(Math.max(cx, pg.offsetWidth - cx), Math.max(cy, pg.offsetHeight - cy));
-        return { cx, cy, r0: btn.offsetWidth / 2, R };
+      // the view grows out of the photograph's own rectangle until it fills the page
+      const clip = (k) => {
+        if (k <= 0) { view.style.clipPath = "inset(50%)"; return; }
+        const W = pg.offsetWidth, H = pg.offsetHeight, l = btn.offsetLeft, tp = btn.offsetTop, w = btn.offsetWidth, hh = btn.offsetHeight, f = 1 - k;
+        view.style.clipPath = `inset(${tp * f}px ${(W - l - w) * f}px ${(H - tp - hh) * f}px ${l * f}px)`;
       };
-      const clip = (rad) => { const g = geo(); view.style.clipPath = `circle(${rad}px at ${g.cx}px ${g.cy}px)`; };
       const openView = () => {
-        open = true; pg.classList.add("is-open");
-        const g = geo(); cancel?.();
-        cancel = tween(1100, (k) => { r = g.r0 + (g.R - g.r0) * ease(k); clip(r); });
+        open = true; pg.classList.add("is-open"); cancel?.();
+        cancel = tween(1100, (k) => { r = ease(k); clip(r); });
         document.dispatchEvent(new CustomEvent("pov:open"));
       };
       const closeView = () => {
         open = false; pg.classList.remove("is-open");
-        const g = geo(), from = r || g.R; cancel?.();
-        cancel = tween(700, (k) => { r = from * (1 - ease(k)); clip(Math.max(0, r)); });
+        const from = r || 1; cancel?.();
+        cancel = tween(700, (k) => { r = from * (1 - ease(k)); clip(r); });
       };
       const loop = () => {
         p = clamp(p + (holding ? .022 : -.05), 0, 1);
@@ -135,7 +134,7 @@
   M.timeline = {
     init(pg) {
       const line = $("[data-line]", pg), imgs = $$("[data-ti]", pg);
-      const Y = $("[data-y]", pg), H = $("[data-h]", pg), T = $("[data-t]", pg);
+      const Y = $("[data-y]", pg), H = $("[data-h]", pg), T = $("[data-t]", pg), TT = $("[data-tt]", pg);
       const n = YEARS.length - 1;
       YEARS.forEach((d, i) => {
         const t = document.createElement("span");
@@ -150,6 +149,7 @@
         const d = YEARS[i];
         Y.textContent = d.y; H.textContent = d.h;
         T.innerHTML = d.t.replace("†", '<span class="dag">†</span>');
+        if (TT) { TT.classList.remove("is-in"); void TT.offsetWidth; TT.classList.add("is-in"); }
         front = 1 - front;
         imgs[front].src = `assets/img/${d.img}.jpg`;
         imgs[front].style.objectPosition = d.img === "governor" ? "50% 22%" : "50% 55%";

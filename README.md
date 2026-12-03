@@ -6,8 +6,8 @@ A 40-page interactive design preview of a coffee table book honouring Kwara Stat
 
 ## The design
 - **Format:** landscape, 1.32 : 1 (about 330 × 250 mm).
-- **Type:** Montserrat for headings, Poppins for body text (-0.3px tracking), EB Garamond for pull quotes and the Yoruba chapter markers.
-- **Colour:** white, cream, kraft and grey; modern photographs colour graded with one warm film grade; heritage and abstract images in warm monochrome. Each chapter opens with a variation of the same spread: a title set across the gutter over a photo strip, band or slivers. Cover after a dictionary-entry layout with an ink-wash painting of two paths.
+- **Type:** Montserrat for headings and body text (body at -0.2px), EB Garamond for pull quotes and the Yoruba chapter markers.
+- **Colour:** white, cream, kraft and grey; modern photographs colour graded with one warm film grade; heritage and abstract images in warm monochrome. Each chapter opens with a variation of the same spread: a title set across the gutter over a photo strip, band or slivers. Cover after Jeza's dictionary-entry design with two ink-wash koi. Chapter 5 strips are toned in one gold.
 
 ## Navigation
 Click the cover, use the arrow keys, click the page corners, swipe, or use the bar at the bottom. Link to a spread with `#n` (for example `#10`).

@@ -210,39 +210,34 @@
     const st = { n: 0 };
     const upd = () => (count.textContent = String(Math.round(st.n)).padStart(3, "0"));
     const ring = $(".loader .mark__ring"), gap = $(".loader .mark__gap");
-    // line the corona and the diamond-ring flash up with the disc of the logo
-    const mw = $(".loader__mark").offsetWidth;
-    gsap.set(".loader__corona", { x: -mw * .19, width: mw * .92, height: mw * .92 });
-    gsap.set(".loader__diamond", { x: -mw * .40, y: -mw * .21 });
-    gsap.set(".loader__flare", { x: -mw * .19 });
+    // the sun sits exactly behind the logo's disc: circle r=88 at x=90 in a 290-wide mark
+    const mw = $(".loader__mark").offsetWidth, k = mw / 290;
+    gsap.set(".loader__sun", { width: 176 * k, height: 176 * k, x: (90 - 145) * k, scale: .97 });
     gsap.set(wrap, { opacity: 0, scale: .72, rotateX: 28, y: 60, transformPerspective: 1600 });
 
     const loaded = new Promise((res) => (document.readyState === "complete" ? res() : addEventListener("load", res, { once: true })));
     const capped = Promise.race([loaded, new Promise((r) => setTimeout(r, 6000))]);
 
     const tl = gsap.timeline({ paused: true });
-    tl.from(".loader__mark", { opacity: 0, scale: .85, duration: 1.4, ease: "expo.out" })
-      .from(".loader__credit span", { yPercent: 120, duration: .9, ease: "expo.out", stagger: .08 }, "<.2")
-      .from(".loader__count", { opacity: 0, duration: .8 }, "<")
-      .to(st, { n: 64, duration: 2.6, ease: "power2.out", onUpdate: upd }, "<")
-      // the ring slides slowly across the disc: a total eclipse
-      .to([ring, gap], { x: -107, duration: 2.3, ease: "power2.inOut" }, "<.2")
-      .to(".loader__mark", { color: "#050403", duration: .9, ease: "power2.in" }, "-=.9")
-      // totality: the diamond-ring flash on the limb, then the corona blooms
-      .to(".loader__diamond", { opacity: 1, scale: 1.6, duration: .35, ease: "expo.out" }, "-=.15")
-      .to(".loader__corona", { opacity: 1, scale: 1, duration: 1.1, ease: "expo.out" }, "<.1")
-      .to(".loader__flare", { opacity: 1, scaleX: 1.25, duration: .35, ease: "power2.out" }, "<")
-      .to(".loader__diamond", { opacity: 0, scale: .4, duration: .8, ease: "power2.in" }, ">-.1")
-      .to(".loader__flare", { opacity: 0, duration: 1.1, ease: "power2.in" }, "<")
-      .to(".loader__corona", { rotate: 25, duration: 1.6, ease: "none" }, "<-.6")
-      .to(".loader__corona", { scale: 1.9, opacity: 0, duration: 1.1, ease: "power2.in" }, "-=.7")
-      .to(".loader__mark", { scale: .4, opacity: 0, duration: .9, ease: "expo.in" }, "<")
-      .to(st, { n: 100, duration: 1.2, ease: "none", onUpdate: upd }, "<-.4")
+    tl.fromTo(".loader__mark", { opacity: 0, scale: .92 }, { opacity: 1, scale: 1, duration: 1.4, ease: "expo.out" })
+      .fromTo(".loader__credit", { opacity: 0 }, { opacity: 1, duration: .9 }, "<.2")
+      .fromTo(".loader__count", { opacity: 0 }, { opacity: 1, duration: .9 }, "<")
+      .to(st, { n: 64, duration: 3.2, ease: "power2.out", onUpdate: upd }, "<")
+      // the ring slides across the disc: an eclipse
+      .to([ring, gap], { x: -107, duration: 2.4, ease: "power3.inOut" }, "<.1")
+      // as the disc goes dark, the corona comes up behind it: one continuous move
+      .to(".loader__mark", { color: "#070707", duration: 1.1, ease: "power1.inOut" }, "-=1.0")
+      .to(".loader__sun", { opacity: 1, scale: 1, duration: 1.3, ease: "power1.inOut" }, "<")
+      .addLabel("hold")
+      .set(".loader__mark", { opacity: 0 })
+      .to(".loader__sun", { scale: 1.04, duration: 1.2, ease: "sine.inOut" })
+      .to(st, { n: 100, duration: 1.4, ease: "none", onUpdate: upd }, "<")
+      .to(".loader__sun", { opacity: 0, scale: 1.12, duration: .9, ease: "power2.in" })
       // title card
-      .to(".loader__word span", { opacity: 1, filter: "blur(0px)", y: 0, scale: 1, duration: 1.4, ease: "expo.out", stagger: .14 }, "-=.3")
+      .to(".loader__word span", { opacity: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: .12 }, "-=.15")
       .to(".loader__sub", { opacity: 1, duration: 1 }, "-=.9")
       .to({}, { duration: .8 })
-      .to(".loader__word span", { opacity: 0, filter: "blur(14px)", y: "-12%", duration: .8, ease: "expo.in", stagger: .06 })
+      .to(".loader__word span", { opacity: 0, y: "-10%", duration: .7, ease: "power2.in", stagger: .05 })
       .to(".loader__sub, .loader__credit, .loader__count", { opacity: 0, duration: .5 }, "<")
       // letterbox opens; the book rises out of the dark
       .to(".loader__bar--top", { yPercent: -100, duration: 1.6, ease: "expo.inOut" }, "-=.1")
@@ -251,8 +246,8 @@
       .add(() => { html.classList.remove("is-loading"); enterBook(); }, "<.6")
       .add(() => { html.classList.add("is-entered"); });
 
-    // play the intro; hold before the title card if assets are still loading
-    tl.addPause(4.2, () => capped.then(() => tl.resume()));
+    // hold on the eclipsed sun (not mid-move) if assets are still loading
+    tl.addPause("hold", () => capped.then(() => tl.resume()));
     tl.play();
   }
 

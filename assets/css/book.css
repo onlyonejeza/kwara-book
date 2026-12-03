@@ -2,7 +2,7 @@
    ọ̀nà — a book for Kwara State. Page-flip preview by Jeza Studio.
 
    Format: landscape, 1.32 : 1.
-   Type:   Montserrat (headings), Poppins (body, -0.3px), EB Garamond (pull quotes only).
+   Type:   Montserrat (headings and body, body at -0.2px), EB Garamond (pull quotes only).
    Colour: white, cream, kraft and grey; photographs in one warm monochrome.
    Inside a page, cqw = 1% of the page width and cqh = 1% of its height.
    ========================================================================== */
@@ -22,7 +22,7 @@
 
   --sans: "Montserrat", "Gotham", system-ui, sans-serif;
   --quote: "EB Garamond", "Garamond", serif;
-  --body: "Poppins", system-ui, sans-serif;
+  --body: var(--sans);
 
   --ease: cubic-bezier(.645, .045, .355, 1);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
@@ -192,7 +192,7 @@ img { display: block; max-width: 100%; }
 .loader__bar--top { top: 0; }
 .loader__bar--bot { bottom: 0; }
 .loader__stage { position: relative; z-index: 2; display: grid; place-items: center; width: 100%; height: 100%; }
-.loader__mark { position: absolute; width: clamp(120px, 15vw, 200px); color: var(--paper); }
+.loader__mark { position: absolute; width: clamp(120px, 15vw, 200px); color: var(--paper); opacity: 0; will-change: transform, opacity; }
 .loader__mark svg { overflow: visible; }
 .loader__corona {
   position: absolute; width: clamp(150px, 19vw, 260px); aspect-ratio: 1; border-radius: 50%;
@@ -217,13 +217,14 @@ img { display: block; max-width: 100%; }
   font-size: clamp(56px, 9vw, 150px); line-height: 1; letter-spacing: -.01em;
   display: flex; justify-content: center;
 }
-.loader__word span { display: inline-block; opacity: 0; filter: blur(18px); transform: translateY(10%) scale(1.06); }
+.loader__word span { display: inline-block; opacity: 0; transform: translateY(14%); will-change: transform, opacity; }
 .loader__sub { margin-top: 1.1em; font-size: clamp(13px, 1.3vw, 20px); color: rgba(243,239,231,.75); opacity: 0; }
 .loader__credit {
   position: absolute; z-index: 4; left: clamp(16px, 3vw, 40px); bottom: clamp(18px, 4vh, 40px);
   font-size: 11px; letter-spacing: .3em; text-transform: uppercase; display: flex; gap: 12px; overflow: hidden;
 }
 .loader__credit span:last-child { opacity: .5; }
+.loader__credit, .loader__count { opacity: 0; }
 .loader__count {
   position: absolute; z-index: 4; right: clamp(16px, 3vw, 40px); bottom: clamp(14px, 3.5vh, 36px);
   font-family: var(--sans); font-weight: 200; font-size: clamp(40px, 6vw, 92px); line-height: .9;
@@ -231,7 +232,7 @@ img { display: block; max-width: 100%; }
 }
 .loader__grain { position: absolute; inset: 0; z-index: 3; opacity: .08; pointer-events: none;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation: grain .8s steps(5) infinite; }
+ }
 @keyframes grain {
   0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
   60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
@@ -308,9 +309,12 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
    ========================================================================== */
 
 /* 1 · cover */
-.cover__ink { position: absolute; right: 13cqw; top: -4cqh; height: 112cqh; width: auto; max-width: none; pointer-events: none; }
-.cover__dict { position: absolute; left: 23cqw; top: 28cqh; }
-.cover__dict .dict__w { font-size: 7.2cqw; }
+.cover__koi { position: absolute; left: 49.5cqw; top: 27cqh; height: 59cqh; width: auto; max-width: none; pointer-events: none; }
+.cover__dict { position: absolute; left: 32cqw; top: 12cqh; }
+.cover__dict .dict__w { font-size: 12.5cqw; }
+.cover__dict .dict__ph { font-size: 1.8cqw; margin-top: 2cqh; }
+.cover__dict .dict__pos { font-size: 1.35cqw; font-style: normal; }
+.cover__dict .dict__def { font-size: 1.55cqw; max-width: none; white-space: nowrap; margin-top: 2.2cqh; }
 .cover__foot { position: absolute; left: 23cqw; bottom: 8cqh; font-size: .8cqw; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: var(--ink-2); }
 
 /* 3 · half-title */
@@ -467,7 +471,7 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .wax span { font-size: .55cqw; letter-spacing: .15em; font-weight: 500; }
 
 /* 30 · back cover */
-.backcover__ink { position: absolute; left: 8cqw; top: -10cqh; height: 70cqh; width: auto; max-width: none; transform: scaleX(-1) rotate(12deg); opacity: .5; pointer-events: none; }
+.backcover__koi { position: absolute; left: 30cqw; top: 22cqh; height: 44cqh; width: auto; max-width: none; transform: scaleX(-1); opacity: .35; pointer-events: none; }
 .backcover__dict { position: absolute; left: 50cqw; top: 30cqh; }
 .backcover__dict .dict__w { font-size: 4cqw; }
 .backcover__colo { position: absolute; left: var(--mx); right: var(--mx); bottom: 8cqh; display: flex; justify-content: space-between; align-items: flex-end; font-size: .75cqw; line-height: 1.9; letter-spacing: .06em; color: var(--ink-2); }
@@ -479,8 +483,8 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
    v4 additions
    ========================================================================== */
 
-/* body text: Poppins, set a touch tight */
-.body, .bleed__cap, .ba__cap, .panels figcaption, .portrait__cap, .stats dd, .pov__role, .dict__def, .titlepg__foot { font-family: var(--body); letter-spacing: -0.3px; }
+/* body text: Montserrat, set a touch tight */
+.body, .bleed__cap, .ba__cap, .panels figcaption, .portrait__cap, .stats dd, .pov__role, .dict__def, .titlepg__foot { font-family: var(--body); letter-spacing: -0.2px; }
 .body { font-weight: 300; }
 
 /* ---------- chapter openers: variations on the chapter 1 spread ----------
@@ -575,7 +579,7 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
 .foreword__seal { position: absolute; left: var(--mx); top: 11cqh; width: 10cqw; }
 .foreword__head { position: absolute; left: var(--mx); right: var(--mx); top: 37cqh; padding-top: 3cqh; border-top: 1px solid rgba(43,36,24,.3); }
 .foreword__head .h2 { margin: 1cqh 0 1.2cqh; }
-.foreword__head .meta { display: flex; align-items: center; gap: .6cqw; font-family: var(--body); font-size: 1.05cqw; letter-spacing: -0.3px; color: #6a5228; }
+.foreword__head .meta { display: flex; align-items: center; gap: .6cqw; font-family: var(--body); font-size: 1.05cqw; letter-spacing: -0.2px; color: #6a5228; }
 .foreword__head .meta svg { width: 1.1cqw; height: 1.1cqw; fill: currentColor; }
 .foreword__body { position: absolute; left: var(--mx); right: var(--mx); top: 61cqh; }
 .sign { font-family: var(--quote); font-style: italic; font-size: 2cqw; line-height: 1.1; margin-top: 1.3em !important; color: #2b2418; letter-spacing: 0; }
@@ -593,3 +597,97 @@ figure img { width: 100%; height: 100%; object-fit: cover; }
   .leaf, .book-wrap { transition-duration: .01s !important; }
   .leaf.is-moving .face::after { animation: none; }
 }
+
+/* ==========================================================================
+   v5
+   ========================================================================== */
+
+/* loader: the sun is a dark disc the exact size of the logo's disc, with a soft corona */
+.loader__sun { position: absolute; aspect-ratio: 1; border-radius: 50%; background: #070707; opacity: 0;
+  box-shadow: 0 0 0 1px rgba(255,244,222,.85), 0 0 14px 3px rgba(255,238,205,.7), 0 0 48px 14px rgba(226,198,146,.38), 0 0 130px 46px rgba(214,187,132,.14);
+  will-change: transform, opacity; }
+
+/* ch1: a single photograph in the strip */
+.op__strip--one { grid-template-rows: minmax(0, 1fr); }
+
+/* Owu Falls in colour: no kraft wash */
+.kraft-img img { mix-blend-mode: normal; filter: none; }
+.kraft-img::after { display: none; }
+
+/* Esie: the photograph runs wider, from the page edge */
+.bleed--tall .bleed__fig { width: 88cqw; top: 9cqh; height: 76cqh; }
+.bleed--tall .bleed__fig img { object-position: 50% 3% !important; }
+.bleed--tall .bleed__cap { left: auto; right: 12cqw; top: 87.5cqh; }
+
+/* charcoal and gold, after the v2 chapter page */
+.bg-char .body { color: rgba(243,239,231,.62); }
+.chartext__col { padding: 0 24cqw; gap: 0; }
+.chartext__col .eyebrow { margin-top: 2.4cqh; }
+.chartext__t { font-family: var(--sans); font-weight: 300; font-size: 3.6cqw; line-height: 1.1; color: #f3efe7; margin: 2.4cqh 0 3.4cqh; }
+.chartext__col .body { text-align: center; line-height: 1.95; }
+.chartext__yo { color: var(--gold-l); margin-top: 4.4cqh; }
+.chartext__line { display: block; width: 1px; height: 7cqh; margin-top: 1.6cqh; background: var(--gold-l); opacity: .7; }
+.bg-char.words .words__q { color: #f3efe7; }
+.bg-char.words .words__q .w.is-on { color: var(--gold-l); }
+.bg-char.words .words__by { color: var(--gold-l); }
+.bg-char .listen { color: var(--gold-l); border-color: rgba(214,187,132,.5); }
+
+/* 8 · portrait, full bleed */
+.portrait2 { background: #1d1f24; }
+.portrait2::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(12,12,14,.72), rgba(12,12,14,0) 42%); pointer-events: none; }
+.portrait2__cap { position: absolute; z-index: 2; left: var(--mx); bottom: 8cqh; width: 30cqw; font-family: var(--body); font-size: 1.05cqw; line-height: 1.7; letter-spacing: -0.2px; color: rgba(243,239,231,.82); }
+.portrait2__cap span { display: block; font-family: var(--sans); font-size: .75cqw; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--gold-l); margin-bottom: 1.2cqh; }
+
+/* 9 · foreword on gold, set on a centred axis */
+.fw2 { position: absolute; left: 20cqw; right: 20cqw; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.fw2__seal { width: 9cqw; margin-bottom: 3.4cqh; }
+.fw2 .h2 { margin: 1.4cqh 0 1.2cqh; }
+.fw2 .meta { display: flex; align-items: center; gap: .6cqw; font-family: var(--body); font-size: 1.05cqw; letter-spacing: -0.2px; color: #6a5228; }
+.fw2 .meta svg { width: 1.1cqw; height: 1.1cqw; fill: currentColor; }
+.fw2__rule { width: 6cqw; height: 1px; background: rgba(43,36,24,.35); margin: 3.6cqh 0; }
+.fw2__body { text-align: center; font-size: 1.2cqw; line-height: 1.85; }
+.fw2__body p + p { margin-top: 1.4cqh; }
+.fw2 .sign { margin-top: 3.4cqh !important; }
+
+/* ìkòkò: a rectangle hung from the top edge */
+.entry__rect { position: absolute; left: 12cqw; top: 0; width: 36cqw; height: 80cqh; overflow: hidden; }
+.entry__rect img { width: 100%; height: 100%; object-fit: cover; }
+
+/* POV: a rectangle from the top of the page to the foot of the badge */
+.pov__frame { position: absolute; left: 49cqw; top: 0; width: 37cqw; height: 90cqh; padding: 0; border: 0; background: var(--cream); overflow: hidden; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none; }
+.pov__frame img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: transform 1.2s var(--ease-out); }
+.pov__frame:hover img { transform: scale(1.02); }
+.pov__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,15,15,.55), rgba(15,15,15,0) 30%); pointer-events: none; }
+.pov__frame .pov__hint { position: absolute; z-index: 2; left: 0; right: 0; top: auto; bottom: 4cqh; width: auto; text-align: center; font-size: .75cqw; font-weight: 500; letter-spacing: .34em; text-transform: uppercase; color: #fff; }
+.pov__bar { position: absolute; z-index: 2; left: 0; bottom: 0; height: .6cqh; width: calc(var(--p, 0) * 100%); background: var(--gold-l); }
+.pov__view { clip-path: inset(50%); }
+
+/* ch5: one gold tone, dark type on top */
+.op5 .op__title { mix-blend-mode: normal; color: var(--ink); }
+
+/* 38 · timeline: the photograph fills the page; years run along the top */
+.tl2 { background: #1d1f24; color: #f3efe7; }
+.tl2 .timeline__media { left: 0; top: 0; width: 100%; height: 100%; background: #1d1f24; }
+.tl2 .timeline__media img { transform: scale(1.06); transition: opacity .9s, transform 6s var(--ease-out); }
+.tl2 .timeline__media img.is-on { transform: scale(1); }
+.tl2__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(12,12,14,.82) 0%, rgba(12,12,14,.25) 48%, rgba(12,12,14,.05) 70%, rgba(12,12,14,.5) 100%); }
+.tl2__hint { position: absolute; left: var(--mx); top: 6cqh; font-size: .75cqw; font-weight: 500; letter-spacing: .32em; text-transform: uppercase; color: var(--gold-l); }
+.tl2 .timeline__line { left: var(--mx); right: var(--mx); top: 11cqh; bottom: auto; height: 6cqh; }
+.tl2 .timeline__line::before { background: rgba(255,255,255,.3); }
+.tl2 .timeline__fill { background: var(--gold-l); }
+.tl2 .timeline__knob { width: 1.2cqw; height: 1.2cqw; background: var(--gold-l); border: 0; box-shadow: 0 0 0 .5cqw rgba(214,187,132,.22); }
+.tl2 .timeline__tick { color: rgba(255,255,255,.5); font-size: .85cqw; }
+.tl2 .timeline__tick::before { width: .5cqw; height: .5cqw; top: -.25cqw; background: rgba(255,255,255,.6); border: 0; }
+.tl2 .timeline__tick.is-on { color: #fff; }
+.tl2 .timeline__tick.is-on::before { background: var(--gold-l); }
+.tl2 .timeline__text { left: var(--mx); right: 30cqw; top: auto; bottom: 10cqh; }
+.tl2 .timeline__yr { font-weight: 200; font-size: 10cqw; color: #fff; margin-bottom: 1.6cqh; letter-spacing: -.01em; }
+.tl2 .timeline__text .h3 { color: #fff; }
+.tl2 .timeline__text .body { color: rgba(255,255,255,.78); min-height: 0; max-width: 40cqw; }
+.tl2 .timeline__text.is-in > * { animation: tlIn .7s var(--ease-out) both; }
+.tl2 .timeline__text.is-in > :nth-child(2) { animation-delay: .06s; }
+.tl2 .timeline__text.is-in > :nth-child(3) { animation-delay: .12s; }
+@keyframes tlIn { from { opacity: 0; transform: translateY(1.4cqh); } to { opacity: 1; transform: none; } }
+.tl2 .folio { color: rgba(255,255,255,.45); }
